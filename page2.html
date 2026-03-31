@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💌</title>
+
+  <style>
+    body {
+      text-align: center;
+      background: radial-gradient(circle, #1a001a, #000);
+      color: white;
+      font-family: 'Segoe UI';
+      opacity: 0;
+      transform: scale(0.95);
+      filter: blur(10px);
+      transition: all 1.2s ease;
+      overflow: hidden;
+    }
+
+    #container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff85a2;
+      text-shadow: 0 0 15px #ff4d6d;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #ff4d6d;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      box-shadow: 0 0 10px #ff4d6d;
+      cursor: pointer;
+    }
+
+    #message {
+      font-size: 18px;
+      color: #ffc2d1;
+      white-space: pre-line;
+      margin-top: 20px;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="container">
+  <h2>One last step 🔐</h2>
+  <p>Hint: my name in your contact 💭</p>
+
+  <input type="password" id="pass">
+  <br><br>
+  <button onclick="check()">Unlock ❤️</button>
+
+  <p id="error" style="color:#ff4d6d;"></p>
+</div>
+
+<script>
+window.onload = () => {
+  setTimeout(() => {
+    document.body.style.opacity = "1";
+    document.body.style.transform = "scale(1)";
+    document.body.style.filter = "blur(0px)";
+  }, 100);
+};
+
+function check() {
+  const p = document.getElementById("pass").value;
+
+  if(p === "Zing Zing") {
+    const container = document.getElementById("container");
+    container.innerHTML = `
+      <h2>I love you ❤️</h2>
+      <audio autoplay loop>
+        <source src="https://drive.google.com/uc?export=download&id=1aqydSHM1EZ0GisKVpLTD3uUYDK3UWK7M" type="audio/mpeg">
+      </audio>
+      <p id="message"></p>
+    `;
+
+    startTyping();
+    createSparkles();
+
+  } else {
+    document.getElementById("error").innerText = "Try again 🥺";
+  }
+}
+
+function startTyping() {
+  const text = `If you’re here… it means you stayed till the end.
+
+Just like you always do.
+
+You didn’t just come into my life…
+you became my peace, my comfort, my home.
+
+So today i missed you not a little but muchh more than you think 😭💗
+
+Just like the last time i made a same online gift for you this time a little thoughtful i made you a puzzle when i was not talking with u....
+For your info this code was extracted from chatgpt but with lot of kolaruuu and even now idk if it is gud but in the end ik you will be happyy seeing this!!
+so that is all what i need babyyyy 😚💋💗
+
+And no matter what happens…
+I’ll ( your dumbu kuttyy) always choose youuu babyyy 😭💋❤️ 
+Hope you're happyy bubbyeeee!😚💗😭`;
+  let i = 0;
+  const message = document.getElementById("message");
+  function type() {
+    if (i < text.length) {
+      message.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 40);
+    }
+  }
+  type();
+}
+
+function createSparkles() {
+  setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2000);
+  }, 100);
+}
+</script>
+
+</body>
+</html>
